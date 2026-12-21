@@ -236,6 +236,18 @@ See [UI customization](https://cookieconsent.orestbida.com/advanced/ui-customiza
 - **No consent banner in automated tests (Playwright, Puppeteer, …):** vanilla-cookieconsent hides the banner from bots by default. Set `hideFromBots: false` in your test configuration.
 - **The banner was shown once and never again:** that's expected after the visitor made a choice. Delete the `cc_cookie` cookie to see it again.
 
+## Development
+
+The [`playground/`](playground) folder contains a small Astro site that uses the local build of this integration. It uses the configuration from [Usage](#usage) and shows the events, script blocking, the API and dark mode from this README.
+
+```console
+pnpm install
+pnpm --dir playground install
+pnpm run playground
+```
+
+Then open http://localhost:4321. After changing `src/`, run `pnpm run build` again (or keep `pnpm run build:watch` running) and reload the page.
+
 ## Versions
 
 | Version | State | `vanilla-cookieconsent` Version |
@@ -249,4 +261,4 @@ See [UI customization](https://cookieconsent.orestbida.com/advanced/ui-customiza
 
 Professional support is available. Please contact [support@jop-software.de](mailto:support@jop-software.de) for more information.
 
-<div align=center>&copy 2023, <a href="https://jop-software.de">jop-software Inh. Johannes Przymusinski</a></div>
+<div align=center>&copy; 2023–2026, <a href="https://jop-software.de">jop-software Inh. Johannes Przymusinski</a></div>
