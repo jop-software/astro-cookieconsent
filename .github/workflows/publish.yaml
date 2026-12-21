@@ -20,7 +20,7 @@ jobs:
       - build
     steps:
       - name: "Release 🚀"
-        uses: "softprops/action-gh-release@v1"
+        uses: "softprops/action-gh-release@v3"
         with:
           generate_release_notes: true
 
@@ -33,21 +33,20 @@ jobs:
       contents: read
       packages: write 
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/download-artifact@v3
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: astro-cookieconsent
           path: ./dist
           
       # Setup .npmrc file to publish to GitHub Packages
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v7
         with:
-          node-version: '18.x'
+          node-version: "26"
           registry-url: 'https://npm.pkg.github.com'
 
-      - uses: pnpm/action-setup@v2
+      - uses: pnpm/action-setup@v6
         with:
-          version: 8.6.0
           run_install: false
 
         # --no-git-checks is needed, because this pipelies runs on the pushed tag which is in a detached HEAD state
@@ -61,20 +60,19 @@ jobs:
       -  github-release
     runs-on: "ubuntu-latest"
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/download-artifact@v3
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: astro-cookieconsent
           path: ./dist
           
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v7
         with:
-          node-version: '18.x'
+          node-version: "26"
           registry-url: "https://registry.npmjs.org/"
 
-      - uses: pnpm/action-setup@v2
+      - uses: pnpm/action-setup@v6
         with:
-          version: 8.6.0
           run_install: false
 
         # --no-git-checks is needed, because this pipelies runs on the pushed tag which is in a detached HEAD state
