@@ -3,15 +3,13 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "strict": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "module": "ES2022",
+    "module": "ESNext",
+    "rootDir": "./src",
     "outDir": "./dist",
-    "target": "ES2021",
-    "typeRoots": [
-      "./node_modules/vanilla-cookieconsent/types"
-    ]
+    "target": "ES2022"
   },
   "include": [
     "src"

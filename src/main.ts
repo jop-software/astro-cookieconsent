@@ -8,11 +8,11 @@ const createPlugin = (config: CookieConsentConfig): AstroIntegration => {
       "astro:config:setup": async ({ injectScript }) => {
         injectScript(
           "page",
-          "import * as cookieConsent from 'vanilla-cookieconsent';"
+          "import * as cookieConsent from 'vanilla-cookieconsent';",
         );
         injectScript(
           "page-ssr",
-          "import 'vanilla-cookieconsent/dist/cookieconsent.css';"
+          "import 'vanilla-cookieconsent/dist/cookieconsent.css';",
         );
         injectScript("page", `cookieConsent.run(${JSON.stringify(config)});`);
       },
