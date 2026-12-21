@@ -51,7 +51,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/jop-software/astro-cookieconsent"
+    "url": "git+https://github.com/jop-software/astro-cookieconsent.git"
   },
   "peerDependencies": {
     "vanilla-cookieconsent": "^3.0.0"
