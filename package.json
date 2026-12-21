@@ -3,6 +3,7 @@
   "version": "3.0.1",
   "description": "vanilla-cookieconsent for astro",
   "type": "module",
+  "packageManager": "pnpm@12.30.1",
   "license": "GPL-3.0-or-later",
   "types": "./dist/main.d.ts",
   "keywords": [
