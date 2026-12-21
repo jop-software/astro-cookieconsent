@@ -1,0 +1,4 @@
+# Own workspace root, so the playground stays independent from the library.
+allowBuilds:
+  esbuild: true
+  sharp: true

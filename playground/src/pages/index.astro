@@ -1,0 +1,61 @@
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>astro-cookieconsent playground</title>
+
+    <!-- Events: is:inline so the listeners exist before vanilla-cookieconsent runs. -->
+    <script is:inline>
+      window.addEventListener("cc:onConsent", ({ detail }) => {
+        console.log("Accepted categories:", detail.cookie.categories);
+      });
+
+      window.addEventListener("cc:onChange", ({ detail }) => {
+        console.log("Changed categories:", detail.changedCategories);
+      });
+    </script>
+
+    <!-- Dark mode: mirror the site's `dark` class to vanilla-cookieconsent's `cc--darkmode`. -->
+    <script is:inline>
+      const html = document.documentElement;
+      const syncDarkMode = () =>
+        html.classList.toggle("cc--darkmode", html.classList.contains("dark"));
+      syncDarkMode();
+      new MutationObserver(syncDarkMode).observe(html, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    </script>
+
+    <!-- Blocked until the visitor accepts "analytics". -->
+    <script type="text/plain" data-category="analytics">
+      document.getElementById("analytics-status").textContent = "loaded";
+    </script>
+  </head>
+  <body>
+    <h1>astro-cookieconsent playground</h1>
+    <p>
+      <button type="button" data-cc="show-preferencesModal">Cookie preferences</button>
+      <button type="button" id="toggle-dark">Toggle dark mode</button>
+    </p>
+    <p>Analytics script: <code id="analytics-status">blocked</code></p>
+    <p>API (<code>acceptedCategory("analytics")</code>): <code id="api-status">–</code></p>
+
+    <script>
+      // The same vanilla-cookieconsent instance the integration started.
+      import * as CookieConsent from "vanilla-cookieconsent";
+
+      const show = () =>
+        (document.getElementById("api-status")!.textContent = String(
+          CookieConsent.acceptedCategory("analytics"),
+        ));
+      show();
+      window.addEventListener("cc:onConsent", show);
+      window.addEventListener("cc:onChange", show);
+
+      document.getElementById("toggle-dark")!.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+      });
+    </script>
+  </body>
+</html>
